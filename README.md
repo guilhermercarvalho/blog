@@ -20,7 +20,6 @@ Blog técnico sobre backend, sistemas distribuídos e prática de engenharia.
 │   └── en/                   # espelho em inglês (/blog/en/)
 ├── layouts/partials/         # ganchos do PaperMod (GA com consentimento)
 ├── archetypes/default.md     # modelo de novo artigo
-├── scripts/fix-urls.sh       # corrige URLs de idioma geradas pelo Hugo
 ├── hugo.toml                 # idiomas, menus, taxonomias, ignoreFiles
 └── .github/workflows/        # build + deploy para gh-pages
 ```
@@ -59,7 +58,7 @@ As páginas legais ficam no site principal: `/privacy.html`, `/cookies.html` e `
 ## Publicação
 
 Push em `main` no GitHub: o workflow monta o submodule, roda o Hugo (`--environment production`),
-aplica `scripts/fix-urls.sh` e publica em `gh-pages` via GitHub Actions.
+valida que nenhuma URL de idioma saiu errada e publica em `gh-pages` via GitHub Actions.
 
 ## Licença
 

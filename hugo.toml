@@ -53,19 +53,19 @@ disableDefaultLanguageRedirect = false
     weight = 1
   [[languages.pt-br.menu.main]]
     name = "Posts"
-    url = "/posts"
+    url = "posts/"
     weight = 2
   [[languages.pt-br.menu.main]]
     name = "Sobre"
-    url = "/about"
+    url = "about/"
     weight = 3
   [[languages.pt-br.menu.main]]
     name = "Tags"
-    url = "/tags"
+    url = "tags/"
     weight = 4
   [[languages.pt-br.menu.main]]
     name = "Buscar"
-    url = "/search"
+    url = "search/"
     weight = 5
 
 # --------------- Inglês ---------------
@@ -97,17 +97,17 @@ disableDefaultLanguageRedirect = false
     weight = 1
   [[languages.en.menu.main]]
     name = "Posts"
-    url = "/posts"
+    url = "posts/"
     weight = 2
   [[languages.en.menu.main]]
     name = "About"
-    url = "/about"
+    url = "about/"
     weight = 3
   [[languages.en.menu.main]]
     name = "Tags"
-    url = "/tags"
+    url = "tags/"
     weight = 4
   [[languages.en.menu.main]]
     name = "Search"
-    url = "/search"
+    url = "search/"
     weight = 5

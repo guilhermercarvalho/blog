@@ -30,9 +30,6 @@ jobs:
           HUGO_GA_ID: ${{ secrets.GA_MEASUREMENT_ID }}
         run: hugo --minify --environment production
 
-      - name: Fix multilingual URLs
-        run: ./scripts/fix-urls.sh
-
       - name: Validate URLs
         run: |
           if grep -rq '/en/blog/' public/; then
