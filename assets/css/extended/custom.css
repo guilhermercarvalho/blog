@@ -329,14 +329,16 @@ main > .post-content p:last-child {
 
 /* Footer */
 .footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
+  display: block;
+  text-align: center;
   color: var(--secondary);
   border-top: 1px solid var(--border);
   margin-top: 2.5rem;
   padding-top: 1.25rem;
+}
+
+.footer > span {
+  display: inline;
 }
 
 .footer a {
@@ -352,12 +354,14 @@ main > .post-content p:last-child {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.35rem 1rem;
+  margin-top: 0.5rem;
   font-size: 0.85rem;
 }
 
 .cookie-settings-link {
-  display: inline-block;
-  margin-top: 0.25rem;
+  display: block;
+  width: fit-content;
+  margin: 0.4rem auto 0;
   font-size: 0.78rem;
   color: var(--secondary);
   text-decoration: underline;
