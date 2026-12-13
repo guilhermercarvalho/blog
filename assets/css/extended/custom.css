@@ -331,6 +331,7 @@ main > .post-content p:last-child {
 .footer {
   display: block;
   text-align: center;
+  font-size: 0;
   color: var(--secondary);
   border-top: 1px solid var(--border);
   margin-top: 2.5rem;
@@ -338,7 +339,8 @@ main > .post-content p:last-child {
 }
 
 .footer > span {
-  display: inline;
+  display: block;
+  font-size: 0.85rem;
 }
 
 .footer a {
