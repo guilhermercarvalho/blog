@@ -1,7 +1,15 @@
+{{- $isPt := hasPrefix site.Language.Lang "pt" -}}
+<div class="footer-links">
+  <a href="https://guilhermercarvalho.github.io/">{{ if $isPt }}Portfólio{{ else }}Portfolio{{ end }}</a>
+  <a href="{{ if $isPt }}/privacy.html{{ else }}/privacy-en.html{{ end }}">{{ if $isPt }}Privacidade{{ else }}Privacy{{ end }}</a>
+  <a href="{{ if $isPt }}/cookies.html{{ else }}/cookies-en.html{{ end }}">{{ if $isPt }}Cookies{{ else }}Cookies{{ end }}</a>
+  <a href="{{ if $isPt }}/terms.html{{ else }}/terms-en.html{{ end }}">{{ if $isPt }}Termos{{ else }}Terms{{ end }}</a>
+  <a href="{{ "index.xml" | relLangURL }}">RSS</a>
+</div>
+
 {{- if hugo.IsProduction -}}
   {{- $gaID := getenv "HUGO_GA_ID" -}}
   {{- with $gaID -}}
-  {{- $isPt := hasPrefix site.Language.Lang "pt" -}}
   <style>
     #cookie-banner {
       position: fixed;
