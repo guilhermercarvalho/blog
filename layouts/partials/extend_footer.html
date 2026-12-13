@@ -1,0 +1,145 @@
+{{- if hugo.IsProduction -}}
+  {{- $gaID := getenv "HUGO_GA_ID" -}}
+  {{- with $gaID -}}
+  {{- $isPt := hasPrefix site.Language.Lang "pt" -}}
+  <style>
+    #cookie-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 100;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 18px;
+      background: var(--entry);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    #cookie-banner[hidden] { display: none; }
+    #cookie-banner p { margin: 0 0 12px; }
+    #cookie-banner a { color: var(--primary); text-decoration: underline; }
+    #cookie-banner .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    #cookie-banner button {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--primary);
+    }
+    #cookie-banner button[data-accept] {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      #cookie-banner button[data-accept] { background: #3b82f6; border-color: #3b82f6; }
+    }
+    .cookie-settings-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--secondary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+
+  <div id="cookie-banner" role="dialog" aria-modal="false" aria-label="{{ if $isPt }}Preferências de cookies{{ else }}Cookie preferences{{ end }}" hidden>
+    <p>
+      {{- if $isPt -}}
+        Uso o Google Analytics para entender como o blog é lido. Nada é carregado antes do seu aceite.
+        <a href="/cookies.html">Política de cookies</a>
+      {{- else -}}
+        I use Google Analytics to understand how the blog is read. Nothing loads before you accept.
+        <a href="/cookies-en.html">Cookie policy</a>
+      {{- end -}}
+    </p>
+    <div class="cookie-actions">
+      <button type="button" data-reject>{{ if $isPt }}Somente essenciais{{ else }}Essential only{{ end }}</button>
+      <button type="button" data-accept>{{ if $isPt }}Aceitar análise{{ else }}Accept analytics{{ end }}</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var KEY = 'cookie-consent';
+      var id = document.querySelector('meta[name="ga-id"]').getAttribute('content');
+      var banner = document.getElementById('cookie-banner');
+      var loaded = false;
+
+      function stored() {
+        try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      }
+
+      function remember(value) {
+        try { localStorage.setItem(KEY, value); } catch (e) {}
+      }
+
+      function clearCookies() {
+        document.cookie.split(';').forEach(function (item) {
+          var name = item.split('=')[0].trim();
+          if (name.indexOf('_ga') === 0 || name === '_gid' || name === '_gat') {
+            document.cookie = name + '=; Max-Age=0; path=/';
+            document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+          }
+        });
+      }
+
+      function load() {
+        if (loaded) return;
+        loaded = true;
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.appendChild(script);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', id);
+      }
+
+      var choice = stored();
+      if (choice === 'granted') load();
+      if (!choice) banner.hidden = false;
+
+      banner.querySelector('[data-accept]').addEventListener('click', function () {
+        remember('granted');
+        banner.hidden = true;
+        load();
+      });
+
+      banner.querySelector('[data-reject]').addEventListener('click', function () {
+        var wasGranted = stored() === 'granted';
+        remember('denied');
+        banner.hidden = true;
+        if (wasGranted) {
+          clearCookies();
+          location.reload();
+        }
+      });
+
+      var footer = document.querySelector('footer.footer');
+      if (footer) {
+        var link = document.createElement('a');
+        link.className = 'cookie-settings-link';
+        link.href = '#';
+        link.textContent = {{ if $isPt }}'Preferências de cookies'{{ else }}'Cookie preferences'{{ end }};
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          banner.hidden = false;
+          banner.scrollIntoView({ block: 'center' });
+        });
+        footer.appendChild(link);
+      }
+    })();
+  </script>
+  {{- end -}}
+{{- end -}}

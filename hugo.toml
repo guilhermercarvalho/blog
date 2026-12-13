@@ -1,6 +1,8 @@
 baseURL = 'https://guilhermercarvalho.github.io/blog/'
 theme = 'PaperMod'
 enableRobotsTXT = true
+# Drafts stay in the private content repo but never reach the published site.
+ignoreFiles = ['(^|/)drafts/']
 
 defaultContentLanguage = 'pt-br'
 defaultContentLanguageInSubdir = false

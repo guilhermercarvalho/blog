@@ -1,13 +1,15 @@
 ---
-title: '{{ replace .File.ContentBaseName "-" " " | title }}'
+title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 date: {{ .Date }}
-author: Guilherme Carvalho
+draft: true
+author: "Guilherme Carvalho"
 description: ""
-featured_image: /images/covers/
 categories: []
 tags: []
-excerpt: ""
-featured: false
-draft: false
-keywords: []
+cover:
+  image: ""
+  alt: ""
+  caption: ""
+ShowToc: true
+ShowReadingTime: true
 ---
