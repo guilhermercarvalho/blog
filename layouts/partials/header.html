@@ -58,30 +58,6 @@
                     </svg>
                 </button>
                 {{- end }}
-
-                {{- if (not site.Params.disableLangToggle) }}
-                    {{- $lang := .Lang}}
-                    {{- with site.Home.Translations }}
-                    {{- $separator := or $label_text (not site.Params.disableThemeToggle)}}
-                    {{- if $separator }}<span>|</span>{{ end }}
-                    <ul class="lang-menu">
-                        {{- range . -}}
-                        {{- if ne $lang .Lang }}
-                        <li>
-                            <a href="{{- .Permalink -}}" title="{{ .Language.Params.languageAltTitle | default (.Language.LanguageName | emojify) | default (.Lang | title) }}"
-                                aria-label="{{ .Language.LanguageName | default (.Lang | title) }}">
-                                {{- if (and site.Params.displayFullLangName (.Language.LanguageName)) }}
-                                {{- .Language.LanguageName | emojify -}}
-                                {{- else }}
-                                {{- .Lang | title -}}
-                                {{- end -}}
-                            </a>
-                        </li>
-                        {{- end -}}
-                        {{- end}}
-                    </ul>
-                    {{- end }}
-                {{- end }}
             </div>
             {{- end }}
         </div>
@@ -144,5 +120,45 @@
             </li>
             {{- end }}
         </ul>
+        {{- if (not site.Params.disableLangToggle) }}
+        {{- $lang := .Lang }}
+        {{- with site.Home.Translations }}
+        <div class="nav-lang">
+            {{- range . }}
+            {{- if ne $lang .Lang }}
+            <a class="nav-lang-link" href="{{ .Permalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}"
+                title="{{ .Language.LanguageName | default (.Lang | title) }}"
+                aria-label="{{ .Language.LanguageName | default (.Lang | title) }}">
+                {{- if hasPrefix .Lang "pt" }}
+                <svg class="flag" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+                    <rect width="28" height="20" fill="#009c3b"/>
+                    <path d="M14 2.6 26 10 14 17.4 2 10z" fill="#ffdf00"/>
+                    <circle cx="14" cy="10" r="4.2" fill="#002776"/>
+                    <path d="M10.2 9.2c2.4-.9 5.3-.7 7.6.5" fill="none" stroke="#ffffff" stroke-width=".9"/>
+                </svg>
+                {{- else }}
+                <svg class="flag" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+                    <rect width="28" height="20" fill="#ffffff"/>
+                    <g fill="#b22234">
+                        <rect y="0" width="28" height="1.54"/><rect y="3.08" width="28" height="1.54"/>
+                        <rect y="6.16" width="28" height="1.54"/><rect y="9.24" width="28" height="1.54"/>
+                        <rect y="12.32" width="28" height="1.54"/><rect y="15.4" width="28" height="1.54"/>
+                        <rect y="18.46" width="28" height="1.54"/>
+                    </g>
+                    <rect width="12" height="10.8" fill="#3c3b6e"/>
+                    <g fill="#ffffff">
+                        <circle cx="2.2" cy="2.2" r=".7"/><circle cx="5" cy="2.2" r=".7"/><circle cx="7.8" cy="2.2" r=".7"/><circle cx="10.4" cy="2.2" r=".7"/>
+                        <circle cx="3.6" cy="4.4" r=".7"/><circle cx="6.4" cy="4.4" r=".7"/><circle cx="9.2" cy="4.4" r=".7"/>
+                        <circle cx="2.2" cy="6.6" r=".7"/><circle cx="5" cy="6.6" r=".7"/><circle cx="7.8" cy="6.6" r=".7"/><circle cx="10.4" cy="6.6" r=".7"/>
+                        <circle cx="3.6" cy="8.8" r=".7"/><circle cx="6.4" cy="8.8" r=".7"/><circle cx="9.2" cy="8.8" r=".7"/>
+                    </g>
+                </svg>
+                {{- end }}
+            </a>
+            {{- end }}
+            {{- end }}
+        </div>
+        {{- end }}
+        {{- end }}
     </nav>
 </header>

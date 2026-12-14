@@ -1,0 +1,25 @@
+{{- with .cxt}}
+{{- if (and .Params.cover.image (not $.isHidden)) }}
+{{- $alt := (.Params.cover.alt | default .Params.cover.caption | default .Title | plainify) }}
+{{- $dark := or ((.Resources.ByType "image").GetMatch (printf "*%s*" .Params.cover.image)) ((resources.ByType "image").GetMatch (printf "*%s*" .Params.cover.image)) }}
+{{- $light := (.Resources.ByType "image").GetMatch "*cover-light*" }}
+<figure class="entry-cover">
+    {{- if and $dark $light }}
+        {{- $darkImg := $dark }}
+        {{- $lightImg := $light }}
+        {{- if ge $dark.Width 960 }}{{ $darkImg = $dark.Resize "960x webp" }}{{ end }}
+        {{- if ge $light.Width 960 }}{{ $lightImg = $light.Resize "960x webp" }}{{ end }}
+        <div class="cover-image" role="img" aria-label="{{ $alt }}"
+            style="--cover-light:url('{{ $lightImg.RelPermalink }}');--cover-dark:url('{{ $darkImg.RelPermalink }}')"></div>
+    {{- else if $dark }}
+        <img loading="{{ cond $.IsSingle "eager" "lazy" }}" src="{{ $dark.Permalink }}"
+            width="{{ $dark.Width }}" height="{{ $dark.Height }}" alt="{{ $alt }}">
+    {{- else }}
+        <img loading="{{ cond $.IsSingle "eager" "lazy" }}" src="{{ .Params.cover.image | absURL }}" alt="{{ $alt }}">
+    {{- end }}
+    {{- if $.IsSingle }}
+        {{- with .Params.cover.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+    {{- end }}
+</figure>
+{{- end }}
+{{- end }}
