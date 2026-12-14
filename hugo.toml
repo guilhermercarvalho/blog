@@ -57,9 +57,13 @@ disableDefaultLanguageRedirect = false
     url = "about/"
     weight = 3
   [[languages.pt-br.menu.main]]
+    name = "Glossário"
+    url = "termos-tecnicos/"
+    weight = 4
+  [[languages.pt-br.menu.main]]
     name = "Tags"
     url = "tags/"
-    weight = 4
+    weight = 5
 
 # --------------- Inglês ---------------
 [languages.en]
@@ -97,6 +101,10 @@ disableDefaultLanguageRedirect = false
     url = "about/"
     weight = 3
   [[languages.en.menu.main]]
+    name = "Glossary"
+    url = "glossary/"
+    weight = 4
+  [[languages.en.menu.main]]
     name = "Tags"
     url = "tags/"
-    weight = 4
+    weight = 5

@@ -841,3 +841,46 @@ main > .post-content p:last-child {
     font-size: 18px;
   }
 }
+
+
+/* Glossary index */
+.term-soon {
+  color: var(--secondary);
+  border-bottom: 1px dashed var(--tertiary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+  cursor: help;
+}
+
+.term-soon-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.post-content table {
+  font-size: 0.92rem;
+}
+
+.post-content td {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .post-content table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
