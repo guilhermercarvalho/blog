@@ -685,3 +685,69 @@ main > .post-content p:last-child {
     right: 10px;
   }
 }
+
+
+@media (min-width: 901px) {
+  .header-nav {
+    flex-wrap: nowrap;
+    max-width: 1240px;
+    column-gap: 16px;
+  }
+
+  .logo {
+    flex-wrap: nowrap;
+    min-width: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+  }
+
+  .logo a {
+    white-space: nowrap;
+    font-size: clamp(18px, 1.6vw, 24px);
+  }
+
+  .logo-switches {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-search {
+    flex-shrink: 0;
+    margin-right: 0;
+  }
+
+  .nav-search-form {
+    width: 170px;
+  }
+
+  .nav-search-form:focus-within {
+    width: 220px;
+  }
+
+  .menu {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  .menu a {
+    padding: 4px 8px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1120px) {
+  .nav-search-form {
+    width: 140px;
+  }
+
+  .nav-search-kbd,
+  .menu a[href^="https"] svg {
+    display: none;
+  }
+
+  .logo a {
+    font-size: 18px;
+  }
+}

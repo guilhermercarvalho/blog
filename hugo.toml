@@ -60,10 +60,6 @@ disableDefaultLanguageRedirect = false
     name = "Tags"
     url = "tags/"
     weight = 4
-  [[languages.pt-br.menu.main]]
-    name = "Buscar"
-    url = "search/"
-    weight = 5
 
 # --------------- Inglês ---------------
 [languages.en]
@@ -104,7 +100,3 @@ disableDefaultLanguageRedirect = false
     name = "Tags"
     url = "tags/"
     weight = 4
-  [[languages.en.menu.main]]
-    name = "Search"
-    url = "search/"
-    weight = 5
