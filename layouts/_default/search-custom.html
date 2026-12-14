@@ -1,0 +1,31 @@
+{{- define "main" }}
+{{- $isPt := hasPrefix site.Language.Lang "pt" -}}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">{{ .Description }}</div>
+    {{- end }}
+</header>
+
+<div id="search-page" class="search-page"
+    data-index="{{ "index.json" | relLangURL }}"
+    data-empty="{{ if $isPt }}Nenhum resultado para{{ else }}No results for{{ end }}"
+    data-results-label="{{ if $isPt }}resultados{{ else }}results{{ end }}"
+    data-result-label="{{ if $isPt }}resultado{{ else }}result{{ end }}">
+    <div class="search-page-form">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search-page-input" type="search" autofocus
+            placeholder="{{ .Params.placeholder | default .Title }}"
+            aria-label="{{ .Title }}" autocomplete="off" spellcheck="false" maxlength="80"
+            role="combobox" aria-expanded="true" aria-controls="search-page-results" aria-autocomplete="list" />
+    </div>
+    <p id="search-page-count" class="search-page-count" aria-live="polite"></p>
+    <ul id="search-page-results" class="search-page-results" role="listbox"
+        aria-label="{{ if $isPt }}Resultados da busca{{ else }}Search results{{ end }}"></ul>
+    <p id="search-page-empty" class="search-page-empty" hidden></p>
+</div>
+{{- end }}

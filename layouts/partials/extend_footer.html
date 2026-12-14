@@ -1,4 +1,6 @@
 {{- $isPt := hasPrefix site.Language.Lang "pt" -}}
+{{- $searchJS := resources.Get "js/search.js" | js.Build (dict "minify" true) | fingerprint -}}
+<script defer src="{{ $searchJS.RelPermalink }}" integrity="{{ $searchJS.Data.Integrity }}"></script>
 <div class="footer-links">
   <a href="https://guilhermercarvalho.github.io/">{{ if $isPt }}Portfólio{{ else }}Portfolio{{ end }}</a>
   <a href="{{ if $isPt }}/privacy.html{{ else }}/privacy-en.html{{ end }}">{{ if $isPt }}Privacidade{{ else }}Privacy{{ end }}</a>
