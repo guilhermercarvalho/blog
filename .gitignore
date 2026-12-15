@@ -28,3 +28,7 @@ tmp/
 
 # To-do lists
 TODOs.md
+
+# Validation tooling
+node_modules/
+.validation/

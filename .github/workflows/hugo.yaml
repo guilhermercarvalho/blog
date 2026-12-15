@@ -38,6 +38,23 @@ jobs:
             exit 1
           fi
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install validation tooling
+        run: npm ci
+
+      - name: Validate coherence, anonymization and secrets
+        run: npm run validate
+        env:
+          CONTENT_DENYLIST: ${{ secrets.CONTENT_DENYLIST }}
+
+      - name: Spell check
+        run: npm run spellcheck
+
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
         with:

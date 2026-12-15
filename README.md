@@ -60,6 +60,26 @@ As páginas legais ficam no site principal: `/privacy.html`, `/cookies.html` e `
 Push em `main` no GitHub: o workflow monta o submodule, roda o Hugo (`--environment production`),
 valida que nenhuma URL de idioma saiu errada e publica em `gh-pages` via GitHub Actions.
 
+## Validação de conteúdo
+
+Todo push em `main` e todo PR rodam um pipeline de validação de conteúdo antes do deploy:
+
+```bash
+npm ci
+npm run validate     # coerência, anonimização e segredos
+npm run spellcheck   # ortografia PT/EN com cspell
+```
+
+O script `scripts/validate-content.mjs` verifica:
+
+- front matter e slugs únicos dos posts, links internos para `/posts/<slug>/`;
+- linhagem da árvore (`tree.parents`): pais existentes, sem auto-referência e sem ciclos;
+- coerência do glossário: contagem declarada, entradas duplicadas, trilha e links publicados/“em breve”;
+- anonimização: termos privados de uma denylist, e-mails fora da allowlist, CPF/CNPJ/telefone e padrões de segredo;
+- saída publicada (`public/`), quando gerada: rascunhos vazando e vazamento de termos/segredos.
+
+A denylist de termos privados **não fica neste repositório**: em CI vem do secret `CONTENT_DENYLIST` (um termo por linha); localmente, de `.validation/denylist.txt` (ignorado pelo git). O relatório nunca imprime o termo encontrado, apenas arquivo, linha e índice da regra.
+
 ## Licença
 
 MIT

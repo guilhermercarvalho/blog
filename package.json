@@ -1,0 +1,14 @@
+{
+  "name": "guilherme-carvalho-blog",
+  "private": true,
+  "description": "Hugo blog content validation tooling (spell check, coherence, anonymization)",
+  "scripts": {
+    "validate": "node scripts/validate-content.mjs",
+    "spellcheck": "cspell --config .cspell.json --no-progress \"content/**/*.md\""
+  },
+  "devDependencies": {
+    "@cspell/dict-pt-br": "2.4.4",
+    "cspell": "8.17.2",
+    "js-yaml": "4.1.0"
+  }
+}

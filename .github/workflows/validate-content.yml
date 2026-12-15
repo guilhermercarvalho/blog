@@ -1,0 +1,47 @@
+name: Validate content
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Git credentials for private GitLab submodule
+        run: |
+          git config --global url."https://oauth2:${{ secrets.GITLAB_CONTENT_TOKEN }}@gitlab.com".insteadOf "https://gitlab.com"
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v2
+        with:
+          hugo-version: "0.159.2"
+          extended: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install validation tooling
+        run: npm ci
+
+      - name: Build (for output checks)
+        run: hugo --minify --environment production
+
+      - name: Validate coherence, anonymization and secrets
+        run: npm run validate
+        env:
+          CONTENT_DENYLIST: ${{ secrets.CONTENT_DENYLIST }}
+
+      - name: Spell check
+        run: npm run spellcheck
