@@ -30,6 +30,7 @@ disableDefaultLanguageRedirect = false
   [languages.pt-br.params]
     author = "Guilherme Carvalho"
     description = "Artigos sobre desenvolvimento backend, DevOps e produtividade."
+    comments = true
     ShowReadingTime = true
     ShowShareButtons = true
     ShowPostNavLinks = true
@@ -78,6 +79,7 @@ disableDefaultLanguageRedirect = false
   [languages.en.params]
     author = "Guilherme Carvalho"
     description = "Articles about backend development, DevOps, and productivity."
+    comments = true
     ShowReadingTime = true
     ShowShareButtons = true
     ShowPostNavLinks = true

@@ -338,9 +338,49 @@ async function main() {
 
   // 1. Anonymization / secrets scan: content + site source (+ built output if present)
   const contentFiles = await walk(CONTENT, (file) => file.endsWith('.md'));
+  const commentsFiles = await walk(CONTENT, (file) => path.basename(file) === 'comments.json');
   for (const file of contentFiles) {
     await scanText(file, denyRules);
   }
+  for (const file of commentsFiles) {
+    await scanText(file, denyRules);
+    let comments;
+    try {
+      comments = JSON.parse(await readFile(file, 'utf8'));
+    } catch (error) {
+      addError(file, 1, `invalid JSON: ${String(error.message).split('\n')[0]}`);
+      continue;
+    }
+    if (!Array.isArray(comments)) {
+      addError(file, 1, 'comments.json must be a JSON array');
+      continue;
+    }
+    comments.forEach((comment, index) => {
+      if (!comment || typeof comment !== 'object' || Array.isArray(comment)) {
+        addError(file, 1, `comment #${index + 1} must be an object`);
+        return;
+      }
+      for (const key of Object.keys(comment)) {
+        if (!['date', 'body'].includes(key)) {
+          addError(file, 1, `comment #${index + 1} has unexpected key "${key}" (only date and body are public)`);
+        }
+      }
+      if (
+        typeof comment.date !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(comment.date) ||
+        Number.isNaN(new Date(comment.date).getTime())
+      ) {
+        addError(file, 1, `comment #${index + 1} has an invalid date`);
+      }
+      if (typeof comment.body !== 'string' || !comment.body.trim() || comment.body.length > 2000) {
+        addError(file, 1, `comment #${index + 1} has an invalid body`);
+      }
+    });
+    if (!existsSync(path.join(path.dirname(file), 'index.md'))) {
+      addError(file, 1, 'comments.json must live inside a post page bundle');
+    }
+  }
+  if (commentsFiles.length) notes.push(`comment files validated: ${commentsFiles.length}`);
 
   const sourceFiles = [];
   const sourceCandidates = [

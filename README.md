@@ -80,6 +80,26 @@ O script `scripts/validate-content.mjs` verifica:
 
 A denylist de termos privados **não fica neste repositório**: em CI vem do secret `CONTENT_DENYLIST` (um termo por linha); localmente, de `.validation/denylist.txt` (ignorado pelo git). O relatório nunca imprime o termo encontrado, apenas arquivo, linha e índice da regra.
 
+## Comentários
+
+Cada post tem um formulário de comentário com três campos: comentário, e-mail (nunca publicado) e visibilidade (privado ou público). O envio é feito via Web3Forms: o autor recebe o comentário por e-mail com o endereço informado, sem guardar nada no site.
+
+Comentários públicos são publicados de forma anônima depois de aprovados. O conteúdo público fica em `comments.json` dentro do bundle do post:
+
+```json
+[
+  { "date": "2026-12-14", "body": "Texto do comentário, sem nome ou e-mail." }
+]
+```
+
+Para adicionar um comentário público aprovado:
+
+```bash
+npm run comment:add -- <slug> "texto do comentário" --date 2026-12-14
+```
+
+O script recusa e-mails no corpo e o validador de conteúdo falha se `comments.json` tiver chaves além de `date` e `body`, data inválida ou qualquer dado sensível. A chave do Web3Forms vem do secret `WEB3FORMS_KEY` (`HUGO_WEB3FORMS_KEY` no build); sem ela o formulário não é renderizado em produção.
+
 ## Licença
 
 MIT

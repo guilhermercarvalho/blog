@@ -1,0 +1,78 @@
+{{- if eq .Section "posts" -}}
+{{- $isPt := hasPrefix site.Language.Lang "pt" -}}
+{{- $key := getenv "HUGO_WEB3FORMS_KEY" -}}
+{{- $comments := slice -}}
+{{- with .Resources.Get "comments.json" -}}
+  {{- $parsed := .Content | transform.Unmarshal -}}
+  {{- if reflect.IsSlice $parsed -}}
+    {{- $comments = $parsed -}}
+  {{- end -}}
+{{- end -}}
+<section id="comments" class="comments-section" aria-label="{{ cond $isPt "Comentários" "Comments" }}">
+  <h2 class="comments-title">{{ cond $isPt "Comentários" "Comments" }}</h2>
+
+  {{- if $comments }}
+  <ul class="comment-list">
+    {{- range $comments }}
+    <li class="comment-item">
+      <p class="comment-body">{{ .body }}</p>
+      <p class="comment-meta">{{ .date }} · {{ cond $isPt "anônimo" "anonymous" }}</p>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="comments-empty">{{ cond $isPt "Ainda não há comentários públicos neste post." "No public comments on this post yet." }}</p>
+  {{- end }}
+
+  {{- if $key }}
+  <form id="comment-form" class="comment-form" novalidate
+    data-key="{{ $key }}"
+    data-post-title="{{ .Title }}"
+    data-post-url="{{ .Permalink }}"
+    data-private-label="{{ cond $isPt "Privado" "Private" }}"
+    data-public-label="{{ cond $isPt "Público" "Public" }}"
+    data-success="{{ cond $isPt "Comentário enviado. Se for público, ele será publicado anonimizado após revisão." "Comment sent. If public, it will be published anonymously after review." }}"
+    data-error="{{ cond $isPt "Não foi possível enviar o comentário. Tente novamente." "Could not send the comment. Please try again." }}">
+    <h3>{{ cond $isPt "Deixar um comentário" "Leave a comment" }}</h3>
+    <p class="comment-note">
+      {{- if $isPt -}}
+        Seu e-mail não é publicado: ele serve apenas para o autor receber o comentário e responder. Comentários públicos são publicados de forma anônima após revisão.
+      {{- else -}}
+        Your email is never published: it is only used by the author to receive and reply to the comment. Public comments are published anonymously after review.
+      {{- end -}}
+    </p>
+
+    <div class="comment-field">
+      <label for="comment-text">{{ cond $isPt "Comentário" "Comment" }}</label>
+      <textarea id="comment-text" name="comment" rows="4" maxlength="2000" required></textarea>
+    </div>
+
+    <div class="comment-field">
+      <label for="comment-email">{{ cond $isPt "Seu e-mail (não publicado)" "Your email (not published)" }}</label>
+      <input id="comment-email" name="email" type="email" required autocomplete="email" maxlength="200" />
+    </div>
+
+    <fieldset class="comment-visibility">
+      <legend>{{ cond $isPt "Visibilidade" "Visibility" }}</legend>
+      <label>
+        <input type="radio" name="visibility" value="private" checked />
+        {{ cond $isPt "Privado (só o autor lê)" "Private (only the author reads)" }}
+      </label>
+      <label>
+        <input type="radio" name="visibility" value="public" />
+        {{ cond $isPt "Público (publicado anonimamente no post)" "Public (published anonymously on the post)" }}
+      </label>
+    </fieldset>
+
+    <input type="checkbox" name="botcheck" class="comment-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <button type="submit" class="comment-submit">{{ cond $isPt "Enviar comentário" "Send comment" }}</button>
+    <p class="comment-status" id="comment-status" role="status" aria-live="polite"></p>
+  </form>
+  {{- else }}
+  <p class="comment-note">{{ cond $isPt "O envio de comentários está indisponível neste ambiente." "Comment submission is unavailable in this environment." }}</p>
+  {{- end }}
+</section>
+{{- $js := resources.Get "js/comments.js" | js.Build (dict "minify" true) | fingerprint -}}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}

@@ -28,6 +28,7 @@ jobs:
       - name: Build
         env:
           HUGO_GA_ID: ${{ secrets.GA_MEASUREMENT_ID }}
+          HUGO_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
         run: hugo --minify --environment production
 
       - name: Validate URLs

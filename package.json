@@ -4,7 +4,8 @@
   "description": "Hugo blog content validation tooling (spell check, coherence, anonymization)",
   "scripts": {
     "validate": "node scripts/validate-content.mjs",
-    "spellcheck": "cspell --config .cspell.json --no-progress \"content/**/*.md\""
+    "spellcheck": "cspell --config .cspell.json --no-progress \"content/**/*.md\"",
+    "comment:add": "node scripts/add-comment.mjs"
   },
   "devDependencies": {
     "@cspell/dict-pt-br": "2.4.4",
