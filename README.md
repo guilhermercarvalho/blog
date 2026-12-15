@@ -74,7 +74,7 @@ O script `scripts/validate-content.mjs` verifica:
 
 - front matter e slugs únicos dos posts, links internos para `/posts/<slug>/`;
 - linhagem da árvore (`tree.parents`): pais existentes, sem auto-referência e sem ciclos;
-- coerência do glossário: contagem declarada, entradas duplicadas, trilha e links publicados/“em breve”;
+- coerência do glossário: entradas duplicadas, links publicados/“em breve” e contagem/trilha conferidas quando declaradas (a página não mantém contagem fixa para não divergir);
 - anonimização: termos privados de uma denylist, e-mails fora da allowlist, CPF/CNPJ/telefone e padrões de segredo;
 - saída publicada (`public/`), quando gerada: rascunhos vazando e vazamento de termos/segredos.
 

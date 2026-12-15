@@ -298,10 +298,10 @@ function validateGlossary(glossaryText, postAliases) {
     addError(path.join(CONTENT, 'pt', 'termos-tecnicos.md'), 0, `glossary lists "${slug}" more than once`);
   }
 
+  // Optional: if the intro declares a term count, it must match the tables.
+  // The glossary intentionally omits a hardcoded count; it drifts constantly.
   const declared = /\*\*(\d+)\s+termos\*\*/.exec(body);
-  if (!declared) {
-    addWarning(path.join(CONTENT, 'pt', 'termos-tecnicos.md'), 0, 'glossary term count not found in intro');
-  } else if (Number(declared[1]) !== uniqueSlugs.length) {
+  if (declared && Number(declared[1]) !== uniqueSlugs.length) {
     addError(
       path.join(CONTENT, 'pt', 'termos-tecnicos.md'),
       0,
