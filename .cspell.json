@@ -28,6 +28,7 @@
   "allowCompoundWords": true,
   "words": [
     "ADR",
+    "Anonimização",
     "Ack",
     "Buildx",
     "CJS",
@@ -40,6 +41,7 @@
     "OCI",
     "Oxlint",
     "PII",
+    "SEO",
     "Reproducibilidade",
     "SRE",
     "TTL",
