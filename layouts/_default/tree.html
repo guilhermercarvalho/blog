@@ -1,0 +1,72 @@
+{{- define "main" }}
+{{- $isPt := hasPrefix site.Language.Lang "pt" -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $nodes := slice -}}
+{{- range $posts -}}
+  {{- $tree := .Params.tree -}}
+  {{- $revision := 1 -}}
+  {{- $revisions := slice -}}
+  {{- $parents := slice -}}
+  {{- $label := .Title -}}
+  {{- with $tree -}}
+    {{- with .label }}{{ $label = . }}{{ end -}}
+    {{- with .revision }}{{ $revision = . }}{{ end -}}
+    {{- with .revisions }}{{ $revisions = . }}{{ end -}}
+    {{- with .parents }}{{ $parents = . }}{{ end -}}
+  {{- end -}}
+  {{- $description := .Description | default (.Summary | plainify | truncate 180) -}}
+  {{- $tags := .Params.tags | default slice -}}
+  {{- $date := "" -}}
+  {{- if not .Date.IsZero }}{{ $date = .Date.Format "2006-01-02" }}{{ end -}}
+  {{- $id := .Slug | default (path.BaseName .Path) -}}
+  {{- $nodes = $nodes | append (dict "id" $id "title" .Title "label" $label "url" .RelPermalink "date" $date "description" $description "tags" $tags "revision" $revision "revisions" $revisions "parents" $parents) -}}
+{{- end -}}
+{{- $labels := dict
+  "locale" (cond $isPt "pt-BR" "en")
+  "read" (cond $isPt "Ler post" "Read post")
+  "parents" (cond $isPt "Deriva de" "Builds on")
+  "children" (cond $isPt "Sustenta" "Supports")
+  "revisions" (cond $isPt "Revisões" "Revisions")
+  "revision" (cond $isPt "Revisão" "Revision")
+  "none" (cond $isPt "Nenhum" "None")
+-}}
+<div class="tree-page">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">{{ .Description }}</div>
+    {{- end }}
+  </header>
+
+  {{- with .Content }}
+  <div class="tree-intro post-content">{{ . }}</div>
+  {{- end }}
+
+  <div id="tree-app" class="tree-app">
+    <div class="tree-canvas" id="tree-canvas" role="img" aria-label="{{ cond $isPt "Mapa de posts e suas relações" "Map of posts and their relations" }}"></div>
+    <p class="tree-hint">{{ cond $isPt "Role para ampliar, arraste para mover, clique em um nó para ver detalhes." "Scroll to zoom, drag to pan, click a node for details." }}</p>
+
+    <aside class="tree-panel" id="tree-panel" aria-live="polite"></aside>
+
+    <details class="tree-outline">
+      <summary>{{ cond $isPt "Ver como lista" "View as list" }}</summary>
+      <ul>
+        {{- range sort $posts "Title" }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{- with .Params.tree.parents }} <span class="tree-outline-parents">({{ delimit . ", " }})</span>{{ end }}
+        </li>
+        {{- end }}
+      </ul>
+    </details>
+  </div>
+
+  <script type="application/json" id="tree-data">{{ $nodes | jsonify | safeJS }}</script>
+  <script type="application/json" id="tree-labels">{{ $labels | jsonify | safeJS }}</script>
+  {{- $cy := resources.Get "js/vendor/cytoscape.min.js" -}}
+  {{- $dagre := resources.Get "js/vendor/cytoscape-dagre.min.js" -}}
+  {{- $tree := resources.Get "js/tree.js" | js.Build (dict "minify" true) -}}
+  {{- $bundle := slice $cy $dagre $tree | resources.Concat "js/tree-bundle.js" | fingerprint -}}
+  <script defer src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}"></script>
+</div>
+{{- end }}
